@@ -1,0 +1,7 @@
+/run
+/build
+.env
+!.env*.dist
+*.so
+.idea
+/venv

@@ -1,0 +1,47 @@
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+python module generators ! in 
+    interface  ! in :generators
+        module generators ! in :generators:./examples/generators.f90
+            use constants
+            use random, only: rand_float,rand_normal
+            subroutine get_line(params,x1,x2,n,x,y) ! in :generators:./examples/generators.f90:generators
+                real(kind=8) dimension(:),intent(in) :: params
+                real(kind=8) intent(in) :: x1
+                real(kind=8) intent(in) :: x2
+                integer intent(in) :: n
+                real(kind=8) dimension(n),intent(out) :: x
+                real(kind=8) dimension(n),intent(out) :: y
+            end subroutine get_line
+            subroutine get_line2d(params,t1,t2,n,x,y) ! in :generators:./examples/generators.f90:generators
+                real(kind=8) dimension(:),intent(in) :: params
+                real(kind=8) intent(in) :: t1
+                real(kind=8) intent(in) :: t2
+                integer intent(in) :: n
+                real(kind=8) dimension(n),intent(out) :: x
+                real(kind=8) dimension(n),intent(out) :: y
+            end subroutine get_line2d
+            subroutine get_circle(params,phi1,phi2,n,x,y) ! in :generators:./examples/generators.f90:generators
+                real(kind=8) dimension(:),intent(in) :: params
+                real(kind=8) intent(in) :: phi1
+                real(kind=8) intent(in) :: phi2
+                integer intent(in) :: n
+                real(kind=8) dimension(n),intent(out) :: x
+                real(kind=8) dimension(n),intent(out) :: y
+            end subroutine get_circle
+            subroutine get_ellipse(params,phi1,phi2,n,x,y) ! in :generators:./examples/generators.f90:generators
+                real(kind=8) dimension(:),intent(in) :: params
+                real(kind=8) intent(in) :: phi1
+                real(kind=8) intent(in) :: phi2
+                integer intent(in) :: n
+                real(kind=8) dimension(n),intent(out) :: x
+                real(kind=8) dimension(n),intent(out) :: y
+            end subroutine get_ellipse
+        end module generators
+    end interface 
+end python module generators
+
+! This file was auto-generated with f2py (version:2.1.3).
+! See:
+! https://web.archive.org/web/20140822061353/http://cens.ioc.ee/projects/f2py2e
