@@ -19,6 +19,8 @@ ar -r fitfortlib.a *.o
 cd ../
 mkdir run
 
+PROJECT_ROOT=$(pwd)
+
 gfortran -o ./run/fit_line_test ./examples/fit_line_test.f90 ./build/fitfortlib.a ${NUMFORTLIB_PATH}/numfortlib.a \
   -I./build -I${NUMFORTLIB_PATH} -llapack
 
@@ -28,15 +30,30 @@ gfortran -o ./run/fit_line2d_test ./examples/fit_line2d_test.f90 ./build/fitfort
 gfortran -o ./run/fit_circle_test ./examples/fit_circle_test.f90 ./build/fitfortlib.a ${NUMFORTLIB_PATH}/numfortlib.a \
   -I./build -I${NUMFORTLIB_PATH} -llapack
 
-gfortran -o ./run/fit_ellipse_test ./examples/fi32.
-63t_ellipse_test.f90 ./build/fitfortlib.a ${NUMFORTLIB_PATH}/numfortlib.a \
+gfortran -o ./run/fit_ellipse_test ./examples/fit_ellipse_test.f90 ./build/fitfortlib.a ${NUMFORTLIB_PATH}/numfortlib.a \
   -I./build -I${NUMFORTLIB_PATH} -llapack
 
-${PYTHON_VERSION} -m numpy.f2py -c ./python/fitting.pyf ./build/fitfortlib.a ${NUMFORTLIB_PATH}/numfortlib.a -I/${NUMFORTLIB_PATH} -I./build -llapack
-mv fitting.*.so ${TARGET_SO_DIR}
+# Fitting
+${PYTHON_VERSION} -m numpy.f2py -c ./python/fitting.pyf \
+  "${PROJECT_ROOT}/build/fitfortlib.a" \
+  "${NUMFORTLIB_PATH}/numfortlib.a" \
+  -I"${NUMFORTLIB_PATH}" \
+  -I"${PROJECT_ROOT}/build" \
+  -llapack
+mv fitting.*.so "${TARGET_SO_DIR}"
 
-${PYTHON_VERSION} -m numpy.f2py -c ./python/generators.pyf ./build/fitfortlib.a ${NUMFORTLIB_PATH}/numfortlib.a -I/${NUMFORTLIB_PATH} -I./build
-mv generators.*.so ${TARGET_SO_DIR}
+# Generators
+${PYTHON_VERSION} -m numpy.f2py -c ./python/generators.pyf \
+  "${PROJECT_ROOT}/build/fitfortlib.a" \
+  "${NUMFORTLIB_PATH}/numfortlib.a" \
+  -I"${NUMFORTLIB_PATH}" \
+  -I"${PROJECT_ROOT}/build"
+mv generators.*.so "${TARGET_SO_DIR}"
 
-${PYTHON_VERSION} -m numpy.f2py -c ./python/fitting_ransac.pyf ./build/fitfortlib.a ${NUMFORTLIB_PATH}/numfortlib.a -I/${NUMFORTLIB_PATH} -I./build
-mv fitting_ransac.*.so ${TARGET_SO_DIR}
+# Fitting Ransac
+${PYTHON_VERSION} -m numpy.f2py -c ./python/fitting_ransac.pyf \
+  "${PROJECT_ROOT}/build/fitfortlib.a" \
+  "${NUMFORTLIB_PATH}/numfortlib.a" \
+  -I"${NUMFORTLIB_PATH}" \
+  -I"${PROJECT_ROOT}/build"
+mv fitting_ransac.*.so "${TARGET_SO_DIR}"
