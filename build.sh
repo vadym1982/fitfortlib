@@ -47,7 +47,8 @@ ${PYTHON_VERSION} -m numpy.f2py -c ./python/generators.pyf \
   "${PROJECT_ROOT}/build/fitfortlib.a" \
   "${NUMFORTLIB_PATH}/numfortlib.a" \
   -I"${NUMFORTLIB_PATH}" \
-  -I"${PROJECT_ROOT}/build"
+  -I"${PROJECT_ROOT}/build" \
+  -llapack -lblas
 mv generators.*.so "${TARGET_SO_DIR}"
 
 # Fitting Ransac
@@ -55,5 +56,6 @@ ${PYTHON_VERSION} -m numpy.f2py -c ./python/fitting_ransac.pyf \
   "${PROJECT_ROOT}/build/fitfortlib.a" \
   "${NUMFORTLIB_PATH}/numfortlib.a" \
   -I"${NUMFORTLIB_PATH}" \
-  -I"${PROJECT_ROOT}/build"
+  -I"${PROJECT_ROOT}/build" \
+  -llapack -lblas
 mv fitting_ransac.*.so "${TARGET_SO_DIR}"

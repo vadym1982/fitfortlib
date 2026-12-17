@@ -2,13 +2,13 @@ import numpy as np
 from build.fitting_ransac import fitting_ransac
 
 
-def fit_line_ransac(x, y, samples=2, prob=0.99):
+def fit_line_ransac(x, y, threshold, samples=2, prob=0.99):
     """
     Fitting line into set of points with coordinates `x, y` using simple linear regression with line equation
     `y = params[0] + params[1] * x` using RANSAC algorithm with number of samples `samples >= 2` and
     target 'success' probability`prob`
     """
-    params, inliers, success = fitting_ransac.fit_line_ransac(x, y, len(x), samples, prob)
+    params, inliers, success = fitting_ransac.fit_line_ransac(x, y, len(x), samples, threshold, prob)
 
     if success == 0:
         raise ValueError("Unable to fit line")
@@ -16,7 +16,7 @@ def fit_line_ransac(x, y, samples=2, prob=0.99):
     return params, inliers.astype(bool)
 
 
-def fit_line2d_ransac(x, y, weights=None, samples=2, prob=0.99):
+def fit_line2d_ransac(x, y, threshold, weights=None, samples=2, prob=0.99):
     """
     Fitting line into set of points with coordinates `x, y` using principal axes of the set of points considered
     as the point mass. Ths points masses are specified in `weights` array.
@@ -29,7 +29,7 @@ def fit_line2d_ransac(x, y, weights=None, samples=2, prob=0.99):
     if weights is None:
         weights = np.ones(len(x))
 
-    params, inliers, success = fitting_ransac.fit_line2d_ransac(x, y, weights, len(x), samples, prob)
+    params, inliers, success = fitting_ransac.fit_line2d_ransac(x, y, weights, len(x), samples, threshold, prob)
 
     if success == 0:
         raise ValueError("Unable to fit lin2de")
@@ -37,7 +37,7 @@ def fit_line2d_ransac(x, y, weights=None, samples=2, prob=0.99):
     return params, inliers.astype(bool)
 
 
-def fit_circle_ransac(x, y, samples=3, prob=0.99):
+def fit_circle_ransac(x, y, threshold, samples=3, prob=0.99):
     """
     Fitting a circle to a set of points involves solving a linearized least squares problem and using the
     RANSAC algorithm with number of samples `samples >= 3` and target 'success' probability `prob`.
@@ -46,7 +46,7 @@ def fit_circle_ransac(x, y, samples=3, prob=0.99):
     * params[1] is y-coordinate of circle center `y0`,
     * params[2] is circle radius `r`
     """
-    params, inliers, success = fitting_ransac.fit_circle_ransac(x, y, len(x), samples, prob, )
+    params, inliers, success = fitting_ransac.fit_circle_ransac(x, y, len(x), samples, threshold, prob)
 
     if success == 0:
         raise ValueError("Unable to fit circle")
@@ -54,7 +54,7 @@ def fit_circle_ransac(x, y, samples=3, prob=0.99):
     return params, inliers.astype(bool)
 
 
-def fit_ellipse_ransac(x, y, samples=2, prob=0.99):
+def fit_ellipse_ransac(x, y, threshold, samples=6, prob=0.99):
     """
     Fitting ellipse in the set of points using direct least squares method described in paper
     Halir and Flusser 'NUMERICALLY STABLE DIRECT LEAST SQUARES FITTING OF ELLIPSES`
@@ -66,7 +66,7 @@ def fit_ellipse_ransac(x, y, samples=2, prob=0.99):
     * `a, b, c, d, f, g` coefficients of canonic equation `a * x ** 2 + b * x * y + c * y ** 2 + d * x + f * y + g == 0`
     RANSAC algorithm with number of samples `samples >= 5` and target 'success' probability `prob` is used
     """
-    params, inliers, success = fitting_ransac.fit_ellipse_ransac(x, y, len(x), samples, prob)
+    params, inliers, success = fitting_ransac.fit_ellipse_ransac(x, y, len(x), samples, threshold, prob)
 
     if success == 0:
         raise ValueError("Unable to fit ellipse")
